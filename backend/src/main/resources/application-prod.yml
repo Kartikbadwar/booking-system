@@ -1,0 +1,31 @@
+# Production: no defaults for secrets. The app refuses to start if a required variable is missing.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}               # Base64, at least 32 bytes (openssl rand -base64 48)
+  admin:
+    email: ${ADMIN_EMAIL}
+    password: ${ADMIN_PASSWORD}
+  cors:
+    allowed-origins: ${CORS_ORIGINS}
+  seed:
+    demo-data: ${SEED_DEMO_DATA:false}
+
+server:
+  forward-headers-strategy: framework   # trust X-Forwarded-* from nginx
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs                      # JSON logs, including requestId, for log tools

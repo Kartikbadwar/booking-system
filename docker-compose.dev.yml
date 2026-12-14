@@ -1,0 +1,13 @@
+# Only the database, for local development (backend and frontend run on your machine).
+#   docker compose -f docker-compose.dev.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: booking
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+    ports: ["5432:5432"]
+    volumes: [pg-dev-data:/var/lib/postgresql/data]
+volumes:
+  pg-dev-data:

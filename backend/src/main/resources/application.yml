@@ -1,0 +1,52 @@
+# Settings shared by every profile. Profile files (application-dev.yml, application-prod.yml)
+# add the environment-specific parts. With no profile set, "dev" is used.
+spring:
+  application:
+    name: booking
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none          # the schema is owned by Flyway (src/main/resources/db/migration)
+    properties:
+      "[hibernate.jdbc.time_zone]": UTC
+      "[hibernate.type.preferred_instant_jdbc_type]": TIMESTAMP
+      "[hibernate.jdbc.batch_size]": 100
+      "[hibernate.default_batch_fetch_size]": 50
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 10000
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  shutdown: graceful
+  compression:
+    enabled: true
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    access-expiration-ms: 900000        # 15 minutes
+    refresh-expiration-ms: 604800000    # 7 days
+  booking:
+    hold-minutes: 5                     # how long selected seats are held while paying
+    expiry-check-ms: 30000              # how often unpaid holds are released
+
+management:
+  health:
+    mail:
+      enabled: false                    # a missing SMTP server must never make the app look unhealthy
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true                   # /actuator/health/liveness and /readiness
