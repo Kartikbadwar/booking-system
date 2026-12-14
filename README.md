@@ -50,15 +50,9 @@ Local admin: `admin@cinema.com` / `Admin@12345`.
 - QR code on confirmed tickets; a retried payment no longer sends a second e-mail
 - Optional e-mail confirmation after payment (set MAIL_ENABLED=true and the MAIL_* values in `.env`; off by default)
 - Admin can edit movies and add an optional poster image link (shown instead of the genre placeholder)
-
+  
 ## Measure your numbers
 Run `python scripts/measure.py` (Python 3 only, no installs) with the app running. It prints the double-booking count under 1,000 concurrent requests and the seat lookup time (add `--expiry` to time how fast expired holds are released). Write down what you really get.
-
-## Guides
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): get a live link, HTTPS and backup checklist
-
-## Not included, to keep it simple
-Real payment gateway, per-seat pricing, a waitlist, Testcontainers, tracing. Possible next steps.
 
 ## Testing
 ```
